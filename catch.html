@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu hỏi quan trọng!</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 80px;
+      background: #ffeaa7;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 { color: #d63031; padding: 0 15px; }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes { background: #00b894; color: white; }
+    #no {
+      background: #d63031;
+      color: white;
+      position: absolute;
+      transition: 0.15s;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hôm nay bạn bao mình trà sữa nhé? 🧋</h1>
+  <button id="yes" onclick="dongY()">Ok luôn! 😍</button>
+  <button id="no" ontouchstart="chayTron()" onmouseover="chayTron()">Mơ đi cưng 😒</button>
+
+  <script>
+    function chayTron() {
+      const btn = document.getElementById('no');
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 100);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+    function dongY() {
+      document.body.innerHTML = "<h1>Chốt đơn! Chụp màn hình gửi mình ngay nhé 😎📸</h1>";
+    }
+  </script>
+</body>
+</html>

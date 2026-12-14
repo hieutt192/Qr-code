@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CẢNH BÁO BẢO MẬT!</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      padding: 20px;
+      text-align: center;
+    }
+    .blink { animation: blinker 0.6s linear infinite; color: red; }
+    @keyframes blinker { 50% { opacity: 0; } }
+    #bar {
+      width: 100%;
+      background: #222;
+      border: 1px solid #00ff00;
+      height: 25px;
+      margin: 20px 0;
+    }
+    #progress { width: 0%; height: 100%; background: red; }
+  </style>
+</head>
+<body>
+  <h1 class="blink">⚠️ PHÁT HIỆN VIRUS NGUY HIỂM!</h1>
+  <p>Đang sao chép toàn bộ ảnh dìm hàng và lịch sử duyệt web...</p>
+  <div id="bar"><div id="progress"></div></div>
+  <h2 id="percent">0%</h2>
+
+  <script>
+    let p = 0;
+    const timer = setInterval(() => {
+      p += 5;
+      document.getElementById('progress').style.width = p + '%';
+      document.getElementById('percent').innerText = p + '%';
+      if (navigator.vibrate) navigator.vibrate(100); // Rung điện thoại (Android)
+
+      if (p >= 100) {
+        clearInterval(timer);
+        document.body.innerHTML = "<h1 style='color:yellow; margin-top:100px;'>😂 BỊ LỪA RỒI!</h1><p style='color:white; font-size:18px;'>Đừng quét mã QR linh tinh nữa nhé bạn hiền!</p>";
+      }
+    }, 200);
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhận lì xì may mắn</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background: #d63031;
+      color: #ffeaa7;
+    }
+    button {
+      padding: 18px 32px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #fdcb6e;
+      color: #d63031;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1 id="msg">🧧 Chúc mừng bạn trúng 500.000đ!</h1>
+  <button id="btn" onclick="troll()">Bấm để nhận tiền ngay</button>
+
+  <script>
+    const cauTroll = [
+      "Ủa bấm trượt rồi, bấm lại đi!",
+      "Sắp được rồi, cố lên chút nữa!",
+      "Thật sự tin là có tiền hả? 😂",
+      "Bấm thêm cái nữa cho vui nè!",
+      "Thôi hết tiền rồi, chúc bạn may mắn lần sau! 😜"
+    ];
+    let i = 0;
+    function troll() {
+      document.getElementById('msg').innerText = cauTroll[i];
+      if (i < cauTroll.length - 1) {
+        i++;
+      } else {
+        document.getElementById('btn').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
